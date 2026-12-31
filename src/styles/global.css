@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root, main { width: 100%; height: 100%; overflow: hidden; background: #070b1f; }
+body { color: #fff6ee; font-family: 'Cormorant Garamond', Georgia, serif; -webkit-font-smoothing: antialiased; }
+main { position: relative; height: 100dvh; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffd58a; outline-offset: 3px; }
+
+.intro, .veil, .night, .loading, .overlay { position: absolute; inset: 0; }
+.intro, .night, .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 18px; }
+.intro { background: radial-gradient(ellipse at 50% 120%, #4a2450, #0b1030 60%, #05071a); z-index: 30; }
+.intro h1 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(3rem, 11vw, 6.5rem); text-shadow: 0 0 30px #ff9ec255; }
+.intro p { font-size: clamp(1.2rem, 4vw, 1.8rem); font-style: italic; opacity: 0.85; }
+.intro button, .night button, .choice { padding: 14px 34px; border-radius: 40px; font-size: 1.25rem; border: 1px solid #ffc2d466; background: #ff6b8b26; backdrop-filter: blur(8px); transition: transform 0.25s, background 0.25s; }
+.intro button:hover, .night button:hover, .choice:hover { transform: scale(1.06); background: #ff6b8b55; }
+.intro button { margin-top: 20px; z-index: 1; }
+
+.overlay { pointer-events: none; z-index: 10; }
+.overlay button { pointer-events: auto; }
+.caption, .letter { position: absolute; left: 0; right: 0; margin: auto; width: min(92vw, 760px); text-align: center; text-shadow: 0 2px 14px #000c, 0 0 34px #000a; }
+.caption { bottom: 17%; font-size: clamp(1.35rem, 3.6vw, 2.1rem); font-style: italic; }
+.caption.big { top: 12%; bottom: auto; font-family: 'Great Vibes', cursive; font-style: normal; font-size: clamp(2.2rem, 7vw, 4rem); }
+.speaker { display: block; font-size: 0.6em; letter-spacing: 0.35em; text-transform: uppercase; opacity: 0.6; }
+.letter { top: 9%; font-size: clamp(1.5rem, 4.4vw, 2.6rem); line-height: 1.35; }
+.letter.final { font-family: 'Great Vibes', cursive; font-size: clamp(2.3rem, 7.5vw, 4.4rem); color: #ffd9e4; }
+.countdown { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(6rem, 28vw, 15rem); font-weight: 700; text-shadow: 0 0 60px #ffd58a; }
+.newyear { position: absolute; top: 9%; width: 100%; padding: 0 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.35em; font-size: clamp(2.2rem, 8vw, 5rem); letter-spacing: 0.06em; }
+.newyear span { text-shadow: 0 0 14px #ffd58a, 0 0 40px #ff6b8b, 0 0 80px #c792ff; }
+.choices { position: absolute; bottom: 7%; width: 100%; display: flex; justify-content: center; gap: 24px; }
+.choice { font-size: clamp(1.3rem, 5vw, 1.8rem); min-width: 140px; }
+.choice.yes { background: #ff4d74aa; }
+
+.progress { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 16px; display: flex; gap: 6px; z-index: 12; font-size: 0.8rem; color: #ffc2d4; opacity: 0.55; }
+.progress .now { text-shadow: 0 0 8px #ff6b8b; transform: scale(1.4); }
+.music { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; align-items: center; gap: 4px; z-index: 25; opacity: 0.45; transition: opacity 0.3s; }
+.music:hover, .music:focus-within { opacity: 1; }
+.music button { width: 34px; height: 34px; border-radius: 50%; background: #0006; font-size: 0.85rem; }
+.music input { width: 72px; accent-color: #ff8fab; }
+
+.veil { z-index: 20; background: radial-gradient(circle, #1b1440, #05071a); }
+.night { z-index: 14; background: linear-gradient(#050a24, #0d1a45); pointer-events: auto; }
+.night h2 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(2.6rem, 9vw, 5rem); z-index: 1; }
+.night p { font-size: clamp(1.2rem, 4vw, 1.7rem); font-style: italic; z-index: 1; }
+.night img { max-width: min(60vw, 300px); max-height: 30vh; border-radius: 14px; border: 6px solid #fff6ee; z-index: 1; }
+.night button { font-size: 1rem; opacity: 0.7; z-index: 1; }
+.loading { font-size: 1.4rem; font-style: italic; }
+
+.song-player { position: fixed; right: 12px; bottom: 12px; width: 200px; height: 200px; z-index: 26; border-radius: 12px; overflow: hidden; visibility: hidden; }
+.song-player.on { visibility: visible; }
+@media (max-width: 700px) {
+  .song-player { top: 56px; right: 12px; bottom: auto; }
+  body:has(.song-player.on) :is(.letter, .newyear, .caption.big) { top: 270px; }
+}

@@ -1,0 +1,12 @@
+.stars { position: absolute; inset: 0; pointer-events: none; animation: twinkle 4s ease-in-out infinite alternate;
+  background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 75%, #cfe0ff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 10% 80%, #ffe6c2, transparent);
+  background-size: 260px 240px; }
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.9; } }
+
+.hearts span { position: absolute; bottom: -40px; color: #ff5c85; text-shadow: 0 0 14px #ff5c85; animation: rise 5s linear infinite; opacity: 0; }
+@keyframes rise { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-105vh) scale(1.2); opacity: 0; } }
+
+.glow-heart { font-size: 2.2rem; color: #ff6b8b; text-shadow: 0 0 20px #ff6b8b; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .stars { animation: none; } }

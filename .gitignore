@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# personal or copyrighted files stay on this laptop
+public/music/*.mp3
+public/photos/
